@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,6 +48,17 @@ public class NotificationService {
         return saved;
     }
 
+    public void updateStatus(Long id, NotificationStatus status) {
+        notificationRepository.findById(id).ifPresent(n -> {
+            n.setStatus(status);
+            if (status == NotificationStatus.SENT) {
+                n.setSentAt(Instant.now());
+            }
+            notificationRepository.save(n);
+            log.info("Notification id={} status -> {}", id, status);
+        });
+    }
+
     @Transactional(readOnly = true)
     public Optional<Notification> getNotification(Long id) {
         return notificationRepository.findById(id);
@@ -57,13 +69,6 @@ public class NotificationService {
         return notificationRepository.findAll();
     }
 
-    @Transactional(readOnly = true)
-    public List<Notification> getNotificationsByStatus(NotificationStatus status) {
-        return notificationRepository.findByStatus(status);
-    }
-
-    @Transactional(readOnly = true)
-    public List<Notification> getNotificationsByRecipient(String recipient) {
-        return notificationRepository.findByRecipient(recipient);
-    }
+    @Transactional
+    public void deleteAllNotifications() { notificationRepository.deleteAll(); }
 }

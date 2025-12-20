@@ -10,13 +10,15 @@ import org.springframework.stereotype.Component;
 public class PushListener {
 
     private static final Logger log = LoggerFactory.getLogger(PushListener.class);
+    private final PushService pushService;
+
+    public PushListener(PushService pushService) {
+        this.pushService = pushService;
+    }
 
     @RabbitListener(queues = "notification.push.queue")
     public void handlePush(NotificationDto notification) {
-        log.info("=== SYMULACJA WYSYŁKI PUSH ===");
-        log.info("Do: {}", notification.getRecipient());
-        log.info("Treść: {}", notification.getContent());
-        log.info("Priorytet: {}", notification.getPriority());
-        log.info("=== PUSH WYSŁANY (symulacja) ===");
+        log.info("Odebrano push notification id={}", notification.getId());
+        pushService.send(notification);
     }
 }

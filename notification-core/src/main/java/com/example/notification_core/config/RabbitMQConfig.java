@@ -17,8 +17,11 @@ public class RabbitMQConfig {
     public static final String EXCHANGE = "notification.exchange";
     public static final String EMAIL_QUEUE = "notification.email.queue";
     public static final String PUSH_QUEUE = "notification.push.queue";
+    public static final String STATUS_QUEUE = "notification.status.queue";
     public static final String EMAIL_ROUTING_KEY = "notification.email";
     public static final String PUSH_ROUTING_KEY = "notification.push";
+    public static final String STATUS_ROUTING_KEY = "notification.status";
+
 
     @Bean
     public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
@@ -31,8 +34,10 @@ public class RabbitMQConfig {
             rabbitAdmin.declareExchange(exchange());
             rabbitAdmin.declareQueue(emailQueue());
             rabbitAdmin.declareQueue(pushQueue());
+            rabbitAdmin.declareQueue(statusQueue());
             rabbitAdmin.declareBinding(emailBinding());
             rabbitAdmin.declareBinding(pushBinding());
+            rabbitAdmin.declareBinding(statusBinding());
         };
     }
 
@@ -52,6 +57,9 @@ public class RabbitMQConfig {
     }
 
     @Bean
+    public Queue statusQueue() { return new Queue(STATUS_QUEUE); }
+
+    @Bean
     public Binding emailBinding() {
         return BindingBuilder.bind(emailQueue()).to(exchange()).with(EMAIL_ROUTING_KEY);
     }
@@ -61,6 +69,8 @@ public class RabbitMQConfig {
         return BindingBuilder.bind(pushQueue()).to(exchange()).with(PUSH_ROUTING_KEY);
     }
 
+    @Bean
+    public Binding statusBinding() { return BindingBuilder.bind(statusQueue()).to(exchange()).with(STATUS_ROUTING_KEY); }
     @Bean
     public Jackson2JsonMessageConverter messageConverter() {
         ObjectMapper mapper = new ObjectMapper();

@@ -3,7 +3,6 @@ package com.example.notification_core.controller;
 import com.example.notification_core.dto.CreateNotificationRequest;
 import com.example.notification_core.dto.NotificationResponse;
 import com.example.notification_core.entity.Notification;
-import com.example.notification_core.entity.enums.NotificationStatus;
 import com.example.notification_core.service.NotificationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -39,24 +38,19 @@ public class NotificationController {
     }
 
     @GetMapping
-    public ResponseEntity<List<NotificationResponse>> getAllNotifications(
-            @RequestParam(required = false) NotificationStatus status,
-            @RequestParam(required = false) String recipient) {
-
-        List<Notification> notifications;
-
-        if (status != null) {
-            notifications = notificationService.getNotificationsByStatus(status);
-        } else if (recipient != null) {
-            notifications = notificationService.getNotificationsByRecipient(recipient);
-        } else {
-            notifications = notificationService.getAllNotifications();
-        }
+    public ResponseEntity<List<NotificationResponse>> getAllNotifications() {
+        List<Notification> notifications = notificationService.getAllNotifications();
 
         List<NotificationResponse> responses = notifications.stream()
                 .map(NotificationResponse::fromEntity)
                 .toList();
 
         return ResponseEntity.ok(responses);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteAllNotifications() {
+        notificationService.deleteAllNotifications();
+        return ResponseEntity.noContent().build();
     }
 }

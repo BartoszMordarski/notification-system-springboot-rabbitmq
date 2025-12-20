@@ -6,17 +6,20 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
+
 @Component
 public class EmailListener {
 
     private static final Logger log = LoggerFactory.getLogger(EmailListener.class);
+    private final EmailService emailService;
+
+    public EmailListener(EmailService emailService) {
+        this.emailService = emailService;
+    }
 
     @RabbitListener(queues = "notification.email.queue")
     public void handleEmail(NotificationDto notification) {
-        log.info("=== SYMULACJA WYSYŁKI EMAIL ===");
-        log.info("Do: {}", notification.getRecipient());
-        log.info("Treść: {}", notification.getContent());
-        log.info("Priorytet: {}", notification.getPriority());
-        log.info("=== EMAIL WYSŁANY (symulacja) ===");
+        log.info("Odebrano email notification id={}", notification.getId());
+        emailService.send(notification);
     }
 }
