@@ -2,7 +2,7 @@ package com.example.notification_core.service;
 
 import com.example.notification_core.config.RabbitMQConfig;
 import com.example.notification_core.entity.Notification;
-import com.example.notification_core.entity.NotificationChannel;
+import com.example.notification_core.entity.enums.NotificationChannel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;

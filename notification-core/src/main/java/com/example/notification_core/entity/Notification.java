@@ -1,5 +1,8 @@
 package com.example.notification_core.entity;
 
+import com.example.notification_core.entity.enums.NotificationChannel;
+import com.example.notification_core.entity.enums.NotificationPriority;
+import com.example.notification_core.entity.enums.NotificationStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 

@@ -3,7 +3,7 @@ package com.example.notification_core.controller;
 import com.example.notification_core.dto.CreateNotificationRequest;
 import com.example.notification_core.dto.NotificationResponse;
 import com.example.notification_core.entity.Notification;
-import com.example.notification_core.entity.NotificationStatus;
+import com.example.notification_core.entity.enums.NotificationStatus;
 import com.example.notification_core.service.NotificationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

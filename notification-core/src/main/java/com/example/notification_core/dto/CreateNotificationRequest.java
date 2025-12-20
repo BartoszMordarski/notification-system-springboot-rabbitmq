@@ -1,7 +1,7 @@
 package com.example.notification_core.dto;
 
-import com.example.notification_core.entity.NotificationChannel;
-import com.example.notification_core.entity.NotificationPriority;
+import com.example.notification_core.entity.enums.NotificationChannel;
+import com.example.notification_core.entity.enums.NotificationPriority;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;

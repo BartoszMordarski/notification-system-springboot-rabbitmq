@@ -1,9 +1,9 @@
 package com.example.notification_core.dto;
 
 import com.example.notification_core.entity.Notification;
-import com.example.notification_core.entity.NotificationChannel;
-import com.example.notification_core.entity.NotificationPriority;
-import com.example.notification_core.entity.NotificationStatus;
+import com.example.notification_core.entity.enums.NotificationChannel;
+import com.example.notification_core.entity.enums.NotificationPriority;
+import com.example.notification_core.entity.enums.NotificationStatus;
 import lombok.Data;
 
 import java.time.Instant;

@@ -1,8 +1,8 @@
 package com.example.notification_core.repository;
 
 import com.example.notification_core.entity.Notification;
-import com.example.notification_core.entity.NotificationChannel;
-import com.example.notification_core.entity.NotificationStatus;
+import com.example.notification_core.entity.enums.NotificationChannel;
+import com.example.notification_core.entity.enums.NotificationStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

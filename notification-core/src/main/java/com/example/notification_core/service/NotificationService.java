@@ -2,7 +2,7 @@ package com.example.notification_core.service;
 
 import com.example.notification_core.dto.CreateNotificationRequest;
 import com.example.notification_core.entity.Notification;
-import com.example.notification_core.entity.NotificationStatus;
+import com.example.notification_core.entity.enums.NotificationStatus;
 import com.example.notification_core.repository.NotificationRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
