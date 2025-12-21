@@ -17,7 +17,10 @@ public class EmailListener {
         this.emailService = emailService;
     }
 
-    @RabbitListener(queues = "notification.email.queue")
+    @RabbitListener(queues =  {
+            "notification.email.queue.high",
+            "notification.email.queue.low"
+    })
     public void handleEmail(NotificationDto notification) {
         log.info("Odebrano email notification id={}", notification.getId());
         emailService.send(notification);

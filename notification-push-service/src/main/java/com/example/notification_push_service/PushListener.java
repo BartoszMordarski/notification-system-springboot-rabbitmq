@@ -16,7 +16,10 @@ public class PushListener {
         this.pushService = pushService;
     }
 
-    @RabbitListener(queues = "notification.push.queue")
+    @RabbitListener(queues = {
+            "notification.push.queue.high",
+            "notification.push.queue.low"
+    })
     public void handlePush(NotificationDto notification) {
         log.info("Odebrano push notification id={}", notification.getId());
         pushService.send(notification);

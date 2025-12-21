@@ -2,6 +2,7 @@ package com.example.notification_core.service;
 
 import com.example.notification_core.dto.CreateNotificationRequest;
 import com.example.notification_core.entity.Notification;
+import com.example.notification_core.entity.enums.NotificationPriority;
 import com.example.notification_core.entity.enums.NotificationStatus;
 import com.example.notification_core.repository.NotificationRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -88,6 +89,7 @@ public class NotificationService {
 
         notificationSchedulerService.cancelScheduledNotification(id);
         notification.setStatus(NotificationStatus.PENDING);
+        notification.setPriority(NotificationPriority.HIGH);
         notificationPublisher.publish(notification);
         return notificationRepository.save(notification);
     }
