@@ -21,7 +21,7 @@ public class PushListener {
             "notification.push.queue.low"
     })
     public void handlePush(NotificationDto notification) {
-        log.info("Odebrano push notification id={}", notification.getId());
+        log.info("Received push notification id={}", notification.getId());
         pushService.send(notification);
     }
 }

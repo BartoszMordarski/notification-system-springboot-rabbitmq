@@ -21,7 +21,7 @@ public class StatusListener {
 
     @RabbitListener(queues = RabbitMQConfig.STATUS_QUEUE)
     public void handleStatus(StatusMessage message) {
-        log.info("Otrzymano status update: id={}, status={}, retries={}", message.getId(), message.getStatus(), message.getRetryCount());
+        log.info("Update status received: id={}, status={}, retries={}", message.getId(), message.getStatus(), message.getRetryCount());
         notificationService.updateStatus(message.getId(), NotificationStatus.valueOf(message.getStatus()), message.getRetryCount());
     }
 }

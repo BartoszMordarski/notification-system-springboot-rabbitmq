@@ -30,19 +30,19 @@ public class PushService {
     public void send(NotificationDto notification) {
         RetryContext context = RetrySynchronizationManager.getContext();
         int retryCount = context != null ? context.getRetryCount() : 1;
-        log.info("Próba {} wysłania push id={} do: {}", retryCount, notification.getId(), notification.getRecipient());
+        log.info("Attempt {} to send push id={} do: {}", retryCount, notification.getId(), notification.getRecipient());
 
         if (random.nextBoolean()) {
-            throw new RuntimeException("Symulowany błąd wysyłki push");
+            throw new RuntimeException("Simulated failure of sending push notification");
         }
 
-        log.info("=== PUSH WYSŁANY === id={} do: {}", notification.getId(), notification.getRecipient());
+        log.info("=== PUSH SENT === id={} to: {}", notification.getId(), notification.getRecipient());
         sendStatus(notification.getId(), "SENT", retryCount);
     }
 
     @Recover
     public void recover(RuntimeException e, NotificationDto notification) {
-        log.error("=== PUSH FAILED po 3 próbach === id={}", notification.getId());
+        log.error("=== PUSH FAILED after 3 retries === id={}", notification.getId());
         sendStatus(notification.getId(), "FAILED", 3);
     }
 

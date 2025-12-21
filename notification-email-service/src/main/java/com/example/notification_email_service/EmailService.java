@@ -31,19 +31,19 @@ public class EmailService {
     public void send(NotificationDto notification) {
         RetryContext context = RetrySynchronizationManager.getContext();
         int retryCount = context != null ? context.getRetryCount() : 1;
-        log.info("Próba {} wysłania email id={} do: {}", retryCount, notification.getId(), notification.getRecipient());
+        log.info("Attempt {} to send email id={} do: {}", retryCount, notification.getId(), notification.getRecipient());
 
         if (random.nextBoolean()) {
-            throw new RuntimeException("Symulowany błąd wysyłki email");
+            throw new RuntimeException("Simulated failure of sending email notification");
         }
 
-        log.info("=== EMAIL WYSŁANY === id={} do: {}", notification.getId(), notification.getRecipient());
+        log.info("=== EMAIL SENT === id={} to: {}", notification.getId(), notification.getRecipient());
         sendStatus(notification.getId(), "SENT", retryCount);
     }
 
     @Recover
     public void recover(RuntimeException e, NotificationDto notification) {
-        log.error("=== EMAIL FAILED po 3 próbach === id={}", notification.getId());
+        log.error("=== EMAIL FAILED after 3 retries === id={}", notification.getId());
         sendStatus(notification.getId(), "FAILED", 3);
     }
 
