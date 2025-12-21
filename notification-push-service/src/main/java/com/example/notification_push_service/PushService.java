@@ -26,7 +26,7 @@ public class PushService {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    @Retryable(maxAttempts = 3, backoff = @Backoff(delay = 1000))
+    @Retryable(maxAttempts = 4, backoff = @Backoff(delay = 1000))
     public void send(NotificationDto notification) {
         RetryContext context = RetrySynchronizationManager.getContext();
         int retryCount = context != null ? context.getRetryCount() : 1;

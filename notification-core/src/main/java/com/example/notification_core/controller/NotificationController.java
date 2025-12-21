@@ -43,6 +43,12 @@ public class NotificationController {
         return ResponseEntity.ok(NotificationResponse.fromEntity(cancelledNotification));
     }
 
+    @PatchMapping("/forceSend/{id}")
+    public ResponseEntity<NotificationResponse> forceSendNotification(@PathVariable Long id) {
+        Notification forcedNotification = notificationService.forceSendNotification(id);
+        return ResponseEntity.ok(NotificationResponse.fromEntity(forcedNotification));
+    }
+
     @GetMapping
     public ResponseEntity<List<NotificationResponse>> getAllNotifications() {
         List<Notification> notifications = notificationService.getAllNotifications();

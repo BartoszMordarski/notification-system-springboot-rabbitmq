@@ -76,6 +76,22 @@ public class NotificationService {
         return notificationRepository.save(notification);
     }
 
+    public Notification forceSendNotification(Long id) {
+        log.info("Force sending scheduled notification id={}", id);
+
+        Notification notification = notificationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Notification not found with id: " + id));
+
+        if(notification.getStatus() != NotificationStatus.SCHEDULED) {
+            throw new RuntimeException("Cannot force send notification with status: " + notification.getStatus());
+        }
+
+        notificationSchedulerService.cancelScheduledNotification(id);
+        notification.setStatus(NotificationStatus.PENDING);
+        notificationPublisher.publish(notification);
+        return notificationRepository.save(notification);
+    }
+
     public void updateStatus(Long id, NotificationStatus status, int retryCount) {
         notificationRepository.findById(id).ifPresent(n -> {
             n.setStatus(status);
