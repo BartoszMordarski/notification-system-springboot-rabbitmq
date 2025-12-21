@@ -6,9 +6,11 @@ import com.example.notification_email_service.dto.StatusMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.retry.RetryContext;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
+import org.springframework.retry.support.RetrySynchronizationManager;
 import org.springframework.stereotype.Service;
 
 import java.util.Random;
@@ -27,24 +29,26 @@ public class EmailService {
 
     @Retryable(maxAttempts = 3, backoff = @Backoff(delay = 1000))
     public void send(NotificationDto notification) {
-        log.info("Próba wysłania email id={} do: {}", notification.getId(), notification.getRecipient());
+        RetryContext context = RetrySynchronizationManager.getContext();
+        int retryCount = context != null ? context.getRetryCount() + 1 : 1;
+        log.info("Próba {} wysłania email id={} do: {}", retryCount, notification.getId(), notification.getRecipient());
 
         if (random.nextBoolean()) {
             throw new RuntimeException("Symulowany błąd wysyłki email");
         }
 
         log.info("=== EMAIL WYSŁANY === id={} do: {}", notification.getId(), notification.getRecipient());
-        sendStatus(notification.getId(), "SENT");
+        sendStatus(notification.getId(), "SENT", retryCount);
     }
 
     @Recover
     public void recover(RuntimeException e, NotificationDto notification) {
         log.error("=== EMAIL FAILED po 3 próbach === id={}", notification.getId());
-        sendStatus(notification.getId(), "FAILED");
+        sendStatus(notification.getId(), "FAILED", 3);
     }
 
-    private void sendStatus(Long id, String status) {
-        StatusMessage message = new StatusMessage(id, status);
+    private void sendStatus(Long id, String status, int retryCount) {
+        StatusMessage message = new StatusMessage(id, status, retryCount);
         rabbitTemplate.convertAndSend(
                 RabbitMQConfig.EXCHANGE,
                 RabbitMQConfig.STATUS_ROUTING_KEY,

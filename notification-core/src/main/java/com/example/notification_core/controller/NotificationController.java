@@ -37,6 +37,12 @@ public class NotificationController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PatchMapping("/cancel/{id}")
+    public ResponseEntity<NotificationResponse> cancelNotification(@PathVariable Long id) {
+        Notification cancelledNotification = notificationService.cancelNotification(id);
+        return ResponseEntity.ok(NotificationResponse.fromEntity(cancelledNotification));
+    }
+
     @GetMapping
     public ResponseEntity<List<NotificationResponse>> getAllNotifications() {
         List<Notification> notifications = notificationService.getAllNotifications();

@@ -6,4 +6,5 @@ import lombok.Data;
 public class StatusMessage {
     private Long id;
     private String status;
+    private int retryCount;
 }
