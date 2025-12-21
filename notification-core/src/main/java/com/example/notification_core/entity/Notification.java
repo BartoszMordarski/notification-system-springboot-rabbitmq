@@ -35,10 +35,6 @@ public class Notification {
     @Column(nullable = false)
     private NotificationStatus status = NotificationStatus.PENDING;
 
-    @Column(nullable = false)
-    private String timezone = "UTC";
-
-    @Column(nullable = false)
     private Instant scheduledAt;
 
     @Column(nullable = false, updatable = false)
@@ -48,9 +44,6 @@ public class Notification {
 
     @Column(nullable = false)
     private int retryCount = 0;
-
-    // Quartz job identifier - do anulowania
-    private String quartzJobId;
 
     @PrePersist
     protected void onCreate() {

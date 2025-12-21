@@ -17,7 +17,6 @@ public class NotificationResponse {
     private String content;
     private NotificationPriority priority;
     private NotificationStatus status;
-    private String timezone;
     private Instant scheduledAt;
     private Instant createdAt;
     private Instant sentAt;
@@ -31,7 +30,6 @@ public class NotificationResponse {
         response.setContent(notification.getContent());
         response.setPriority(notification.getPriority());
         response.setStatus(notification.getStatus());
-        response.setTimezone(notification.getTimezone());
         response.setScheduledAt(notification.getScheduledAt());
         response.setCreatedAt(notification.getCreatedAt());
         response.setSentAt(notification.getSentAt());

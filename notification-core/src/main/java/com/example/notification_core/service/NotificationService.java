@@ -37,21 +37,24 @@ public class NotificationService {
                 request.getRecipient(), request.getChannel());
 
         Instant now = Instant.now();
-        Instant scheduledAt = request.getScheduledAt().toInstant();
+        Instant scheduledAt = request.getScheduledAt() != null
+                ? request.getScheduledAt().toInstant()
+                : null;
+
+        boolean isScheduled = scheduledAt != null && scheduledAt.isAfter(now);
 
         Notification notification = new Notification();
         notification.setRecipient(request.getRecipient());
         notification.setChannel(request.getChannel());
         notification.setContent(request.getContent());
         notification.setPriority(request.getPriority());
-        notification.setTimezone(request.getTimezone());
-        notification.setScheduledAt(request.getScheduledAt().toInstant());
-        notification.setStatus(scheduledAt.isAfter(now) ? NotificationStatus.SCHEDULED : NotificationStatus.PENDING);
+        notification.setScheduledAt(scheduledAt);
+        notification.setStatus(isScheduled ? NotificationStatus.SCHEDULED : NotificationStatus.PENDING);
 
         Notification saved = notificationRepository.save(notification);
         log.info("Notification created with id: {}", saved.getId());
 
-        if (scheduledAt.isAfter(now)) {
+        if (isScheduled) {
             log.info("Scheduling notification id={} for {}", saved.getId(), scheduledAt);
             notificationSchedulerService.scheduleNotification(saved);
         } else {

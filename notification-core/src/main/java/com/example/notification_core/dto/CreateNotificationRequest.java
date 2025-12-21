@@ -22,10 +22,6 @@ public class CreateNotificationRequest {
 
     private NotificationPriority priority = NotificationPriority.LOW;
 
-    @NotBlank(message = "Timezone is required")
-    private String timezone = "UTC";
-
-    @NotNull(message = "Scheduled time is required")
     private ZonedDateTime scheduledAt;
 
 }
